@@ -29,3 +29,6 @@ CSV cells can be interpreted as formulas by some spreadsheet software. By defaul
 ## Interface preview
 
 ![Desktop application preview](screenshots/desktop.png)
+
+## Interface component attribution
+The cleaning options use an adaptation of [PriyanshuGupta28's animated checkbox on Uiverse.io](https://uiverse.io/PriyanshuGupta28/massive-ape-73), under the MIT License. See [third-party notices](THIRD_PARTY_NOTICES.md). Embedded locally, no runtime dependency.
