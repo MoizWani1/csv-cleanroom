@@ -17,3 +17,10 @@
 @media(max-width:730px){main{padding:0 12px}.top{padding:10px 12px}.breadcrumb,.top-divider{display:none}.brand{font-size:16px}.page-head{margin:18px 0 12px;align-items:start}.page-head h1{font-size:24px}.intro-text{font-size:12px}.sample-btn{font-size:10px;padding:7px;max-width:105px;white-space:normal;text-align:center}.workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"source" "summary" "operations" "table" "export";grid-template-rows:auto;gap:9px}.card{padding:12px}.import-grid{grid-template-columns:1fr;gap:9px}.drop{min-height:70px}.drop small{margin-top:0}.import-options{grid-column:auto;flex-direction:column;align-items:stretch;gap:7px}.import-row{min-width:0}.paste-box textarea{height:64px}.source-note{font-size:9px}.metrics>div{padding:0 7px}.metrics strong{font-size:22px}.table-card{padding:0}.table-header{padding:7px 9px}.table-scroll{min-height:200px;max-height:410px}#table-meta{display:none}.export-inner{grid-template-columns:minmax(0,1fr)}.download-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.download-controls select{min-width:0}.download{padding:8px;font-size:12px}.preview-footer{padding:6px 8px}.offline{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media(min-width:731px){.workspace{grid-template-rows:auto min-content minmax(350px,1fr) auto}}
+/* Mobile form ergonomics: keep fields legible when the on-screen keyboard opens.
+   16px avoids iOS Safari's forced text-input zoom; scroll margins preserve context. */
+@media (max-width: 767px) {
+  html { scroll-padding-block: 64px 20px; }
+  input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="button"]):not([type="submit"]),
+  textarea, select { font-size: 16px !important; scroll-margin-block: 12px; }
+}
