@@ -1,0 +1,13 @@
+const assert=require("node:assert/strict"), C=require("../csv.js");
+assert.deepEqual(C.parse('\ufeffa,b\r\n"hi, there","one""two"\r\n"x\ny",z\r\n'),[["a","b"],["hi, there",'one"two'],["x\ny","z"]]);
+assert.deepEqual(C.parse("a,b,\n\n,,"),[["a","b",""],[""],["","",""]]);
+assert.deepEqual(C.parse("a;b\r1;2",";"),[["a","b"],["1","2"]]);
+assert.throws(()=>C.parse('x,"unfinished'),/Unclosed/);assert.throws(()=>C.parse('x,"y"z'),/Unexpected/);
+assert.deepEqual(C.inspect([["A"],["a","b"],["x"]],true),{headers:["A","Column 2"],records:[["a","b"],["x",""]],ragged:1});
+let result=C.transform([[" x ","a"],["x","a"],[" ",""],["z","b"]],{columns:[0,1],trim:true,blanks:true,dedupe:true});
+assert.deepEqual(result,{rows:[["x","a"],["z","b"]],trimmed:2,blank:1,duplicates:1,risky:0});
+assert.deepEqual(C.transform([["A","1"],["A","2"]],{columns:[1],dedupe:true,dedupeKeys:[0]}).rows,[["1"]]);
+assert(C.isRisky("  =1+1"));assert(C.isRisky("\tfoo"));assert(!C.isRisky("price"));assert.equal(C.safe("=1"),"'=1");
+assert.deepEqual(C.parse(C.serialize([["a,","B\"","new\nline"]],",",false)),[["a,",'B"',"new\nline"]]);
+assert.deepEqual(C.parse(C.serialize([["=1+1","hello"]],",",true)),[["'=1+1","hello"]]);
+console.log("CSV logic: PASS");
